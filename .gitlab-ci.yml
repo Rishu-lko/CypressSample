@@ -1,0 +1,72 @@
+# =============================================================
+# WEEK 6 - GitLab CI/CD Pipeline Configuration (Alternative)
+# =============================================================
+# TRAINER NOTE: Use this for GitLab-based projects
+
+image: cypress/browsers:node-18.16.0-chrome-114.0.5735.133-1-ff-114.0.2-edge-114.0.1823.51-1
+
+stages:
+  - install
+  - test
+  - report
+
+# Cache node_modules between jobs
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - node_modules/
+    - ~/.cache/Cypress/
+
+# Install dependencies
+install:
+  stage: install
+  script:
+    - npm ci
+    - npx cypress verify
+  artifacts:
+    paths:
+      - node_modules/
+      - ~/.cache/Cypress/
+
+# Run Cypress tests
+cypress-tests:
+  stage: test
+  script:
+    - npx cypress run --browser chrome --reporter mochawesome --reporter-options reportDir=cypress/reports,overwrite=false,html=false,json=true
+  artifacts:
+    when: always
+    paths:
+      - cypress/screenshots/
+      - cypress/videos/
+      - cypress/reports/
+    expire_in: 7 days
+  variables:
+    CYPRESS_baseUrl: "https://demoqa.com"
+    CYPRESS_testUser: ${TEST_USER}
+    CYPRESS_testPassword: ${TEST_PASSWORD}
+
+# Smoke tests (subset for quick feedback)
+smoke-tests:
+  stage: test
+  script:
+    - npx cypress run --spec "cypress/e2e/week6/**/*.cy.js" --browser chrome
+  only:
+    - merge_requests
+  artifacts:
+    when: on_failure
+    paths:
+      - cypress/screenshots/
+    expire_in: 3 days
+
+# Generate HTML report
+generate-report:
+  stage: report
+  needs: [cypress-tests]
+  script:
+    - npx mochawesome-merge "cypress/reports/*.json" > merged-report.json
+    - npx marge merged-report.json --reportDir public --inline
+  artifacts:
+    paths:
+      - public/
+    expire_in: 30 days
+  when: always

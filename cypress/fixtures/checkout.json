@@ -1,0 +1,20 @@
+{
+  "shippingAddress": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "address": "123 Main Street",
+    "city": "New York",
+    "state": "NY",
+    "zipCode": "10001",
+    "country": "US"
+  },
+  "billingAddress": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "address": "456 Business Ave",
+    "city": "Los Angeles",
+    "state": "CA",
+    "zipCode": "90001",
+    "country": "US"
+  }
+}

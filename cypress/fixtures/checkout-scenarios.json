@@ -1,0 +1,29 @@
+[
+  {
+    "scenario": "Standard User Checkout",
+    "user": {
+      "username": "standardUser",
+      "password": "Standard@123"
+    },
+    "items": ["Git Pocket Guide", "Learning JavaScript Design Patterns"],
+    "expectedTotal": "$50.00"
+  },
+  {
+    "scenario": "Premium User Checkout",
+    "user": {
+      "username": "premiumUser",
+      "password": "Premium@123"
+    },
+    "items": ["Programming JavaScript Applications"],
+    "expectedTotal": "$25.00"
+  },
+  {
+    "scenario": "Guest Checkout",
+    "user": {
+      "username": "guest",
+      "password": "Guest@123"
+    },
+    "items": ["Git Pocket Guide"],
+    "expectedTotal": "$15.00"
+  }
+]

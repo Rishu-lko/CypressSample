@@ -1,0 +1,27 @@
+{
+  "name": "cypress-training-project",
+  "version": "1.0.0",
+  "description": "Cypress Training Material - 6 Week Program",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:week1": "cypress run --spec \"cypress/e2e/week1/**/*.cy.js\"",
+    "cy:run:week2": "cypress run --spec \"cypress/e2e/week2/**/*.cy.js\"",
+    "cy:run:week3": "cypress run --spec \"cypress/e2e/week3/**/*.cy.js\"",
+    "cy:run:week4": "cypress run --spec \"cypress/e2e/week4/**/*.cy.js\"",
+    "cy:run:week5": "cypress run --spec \"cypress/e2e/week5/**/*.cy.js\"",
+    "cy:run:week6": "cypress run --spec \"cypress/e2e/week6/**/*.cy.js\"",
+    "cy:run:headed": "cypress run --headed",
+    "cy:run:chrome": "cypress run --browser chrome",
+    "cy:run:report": "cypress run --reporter mochawesome --reporter-options reportDir=cypress/reports,overwrite=false,html=true,json=true"
+  },
+  "devDependencies": {
+    "cypress": "^13.6.0",
+    "mochawesome": "^7.1.3",
+    "mochawesome-merge": "^4.3.0",
+    "mochawesome-report-generator": "^6.2.0"
+  },
+  "keywords": ["cypress", "testing", "automation", "training"],
+  "author": "Training Team",
+  "license": "MIT"
+}
